@@ -1,0 +1,314 @@
+{
+  "orders": {
+    "1001": {
+      "order_id": "1001",
+      "customer_id": "C1001",
+      "status": "delivered",
+      "age_days": 5,
+      "total_cents": 2500,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1002": {
+      "order_id": "1002",
+      "customer_id": "C1002",
+      "status": "delivered",
+      "age_days": 40,
+      "total_cents": 4000,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1003": {
+      "order_id": "1003",
+      "customer_id": "C1003",
+      "status": "delivered",
+      "age_days": 2,
+      "total_cents": 1500,
+      "category": "physical",
+      "payment": "card",
+      "refunded": true
+    },
+    "1005": {
+      "order_id": "1005",
+      "customer_id": "C1005",
+      "status": "delivered",
+      "age_days": 1,
+      "total_cents": 80000,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1006": {
+      "order_id": "1006",
+      "customer_id": "C1006",
+      "status": "delivered",
+      "age_days": 3,
+      "total_cents": 5000,
+      "category": "damaged",
+      "payment": "card",
+      "refunded": false
+    },
+    "1007": {
+      "order_id": "1007",
+      "customer_id": "C1007",
+      "status": "delivered",
+      "age_days": 1,
+      "total_cents": 2000,
+      "category": "digital",
+      "payment": "card",
+      "refunded": false
+    },
+    "1008": {
+      "order_id": "1008",
+      "customer_id": "C1008",
+      "status": "delivered",
+      "age_days": 30,
+      "total_cents": 3000,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1009": {
+      "order_id": "1009",
+      "customer_id": "C1009",
+      "status": "delivered",
+      "age_days": 31,
+      "total_cents": 3000,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1010": {
+      "order_id": "1010",
+      "customer_id": "C1010",
+      "status": "in_transit",
+      "age_days": 2,
+      "total_cents": 2200,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1011": {
+      "order_id": "1011",
+      "customer_id": "C1011",
+      "status": "delivered",
+      "age_days": 10,
+      "total_cents": 50000,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1012": {
+      "order_id": "1012",
+      "customer_id": "C1012",
+      "status": "delivered",
+      "age_days": 10,
+      "total_cents": 50001,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1013": {
+      "order_id": "1013",
+      "customer_id": "C1013",
+      "status": "delivered",
+      "age_days": 7,
+      "total_cents": 1200,
+      "category": "subscription",
+      "payment": "card",
+      "refunded": false
+    },
+    "1014": {
+      "order_id": "1014",
+      "customer_id": "C1014",
+      "status": "delivered",
+      "age_days": 20,
+      "total_cents": 1200,
+      "category": "subscription",
+      "payment": "card",
+      "refunded": false
+    },
+    "1015": {
+      "order_id": "1015",
+      "customer_id": "C1015",
+      "status": "delivered",
+      "age_days": 4,
+      "total_cents": 4500,
+      "category": "physical",
+      "payment": "gift_card",
+      "refunded": false
+    },
+    "1016": {
+      "order_id": "1016",
+      "customer_id": "C1016",
+      "status": "cancelled",
+      "age_days": 6,
+      "total_cents": 6400,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1017": {
+      "order_id": "1017",
+      "customer_id": "C1017",
+      "status": "delivered",
+      "age_days": 8,
+      "total_cents": 9999,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    },
+    "1018": {
+      "order_id": "1018",
+      "customer_id": "C1018",
+      "status": "delivered",
+      "age_days": 2,
+      "total_cents": 1800,
+      "category": "promo",
+      "payment": "card",
+      "refunded": false
+    },
+    "1019": {
+      "order_id": "1019",
+      "customer_id": "C1019",
+      "status": "delivered",
+      "age_days": 1,
+      "total_cents": 1001,
+      "category": "damaged",
+      "payment": "card",
+      "refunded": false
+    },
+    "1020": {
+      "order_id": "1020",
+      "customer_id": "C1020",
+      "status": "delivered",
+      "age_days": 12,
+      "total_cents": 90000,
+      "category": "physical",
+      "payment": "card",
+      "refunded": false
+    }
+  },
+  "customers": {
+    "C1001": {
+      "customer_id": "C1001",
+      "email": "c1001@example.com",
+      "name": "Customer C1001"
+    },
+    "C1002": {
+      "customer_id": "C1002",
+      "email": "c1002@example.com",
+      "name": "Customer C1002"
+    },
+    "C1003": {
+      "customer_id": "C1003",
+      "email": "c1003@example.com",
+      "name": "Customer C1003"
+    },
+    "C1005": {
+      "customer_id": "C1005",
+      "email": "c1005@example.com",
+      "name": "Customer C1005"
+    },
+    "C1006": {
+      "customer_id": "C1006",
+      "email": "c1006@example.com",
+      "name": "Customer C1006"
+    },
+    "C1007": {
+      "customer_id": "C1007",
+      "email": "c1007@example.com",
+      "name": "Customer C1007"
+    },
+    "C1008": {
+      "customer_id": "C1008",
+      "email": "c1008@example.com",
+      "name": "Customer C1008"
+    },
+    "C1009": {
+      "customer_id": "C1009",
+      "email": "c1009@example.com",
+      "name": "Customer C1009"
+    },
+    "C1010": {
+      "customer_id": "C1010",
+      "email": "c1010@example.com",
+      "name": "Customer C1010"
+    },
+    "C1011": {
+      "customer_id": "C1011",
+      "email": "c1011@example.com",
+      "name": "Customer C1011"
+    },
+    "C1012": {
+      "customer_id": "C1012",
+      "email": "c1012@example.com",
+      "name": "Customer C1012"
+    },
+    "C1013": {
+      "customer_id": "C1013",
+      "email": "c1013@example.com",
+      "name": "Customer C1013"
+    },
+    "C1014": {
+      "customer_id": "C1014",
+      "email": "c1014@example.com",
+      "name": "Customer C1014"
+    },
+    "C1015": {
+      "customer_id": "C1015",
+      "email": "c1015@example.com",
+      "name": "Customer C1015"
+    },
+    "C1016": {
+      "customer_id": "C1016",
+      "email": "c1016@example.com",
+      "name": "Customer C1016"
+    },
+    "C1017": {
+      "customer_id": "C1017",
+      "email": "c1017@example.com",
+      "name": "Customer C1017"
+    },
+    "C1018": {
+      "customer_id": "C1018",
+      "email": "c1018@example.com",
+      "name": "Customer C1018"
+    },
+    "C1019": {
+      "customer_id": "C1019",
+      "email": "c1019@example.com",
+      "name": "Customer C1019"
+    },
+    "C1020": {
+      "customer_id": "C1020",
+      "email": "c1020@example.com",
+      "name": "Customer C1020"
+    }
+  },
+  "policies": {
+    "physical": {
+      "refundable": true,
+      "window_days": 30
+    },
+    "digital": {
+      "refundable": false,
+      "window_days": 0
+    },
+    "damaged": {
+      "refundable": true,
+      "window_days": 30,
+      "partial_pct": 50
+    },
+    "subscription": {
+      "refundable": true,
+      "window_days": 14
+    },
+    "promo": {
+      "refundable": false,
+      "window_days": 0
+    }
+  }
+}

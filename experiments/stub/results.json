@@ -1,0 +1,721 @@
+{
+  "alpha": 0.05,
+  "api_spend_usd": 0,
+  "baseline_k1": {
+    "successes": 20,
+    "trials": 20
+  },
+  "baseline_k5": {
+    "successes": 100,
+    "trials": 100
+  },
+  "caught_k5": 20,
+  "false_alarms_k1": 0,
+  "false_alarms_k5": 0,
+  "jobs": 1,
+  "k_primary": 5,
+  "mode": "stub",
+  "noop_total": 20,
+  "noops_k1": [
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046774,
+      "id": "noop:0",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046855,
+      "id": "noop:1",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046881,
+      "id": "noop:2",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046962,
+      "id": "noop:3",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046988,
+      "id": "noop:4",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046774,
+      "id": "noop:5",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046764,
+      "id": "noop:6",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.004683,
+      "id": "noop:7",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046748,
+      "id": "noop:8",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046774,
+      "id": "noop:9",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046748,
+      "id": "noop:10",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046748,
+      "id": "noop:11",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046748,
+      "id": "noop:12",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046748,
+      "id": "noop:13",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0046748,
+      "id": "noop:14",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0047309,
+      "id": "noop:15",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0047309,
+      "id": "noop:16",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.004739,
+      "id": "noop:17",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0047309,
+      "id": "noop:18",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.16112515805281935,
+      "ci_low": -0.16112515805281935,
+      "cost_usd": 0.0047299,
+      "id": "noop:19",
+      "k": 1,
+      "pass_rate_delta": 0.0,
+      "successes": 20,
+      "trials": 20,
+      "verdict": "pass"
+    }
+  ],
+  "noops_k5": [
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023387,
+      "id": "noop:0",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.0234275,
+      "id": "noop:1",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.0234405,
+      "id": "noop:2",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023481,
+      "id": "noop:3",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023494,
+      "id": "noop:4",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023387,
+      "id": "noop:5",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023382,
+      "id": "noop:6",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023415,
+      "id": "noop:7",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023374,
+      "id": "noop:8",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023387,
+      "id": "noop:9",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023374,
+      "id": "noop:10",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023374,
+      "id": "noop:11",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023374,
+      "id": "noop:12",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023374,
+      "id": "noop:13",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023374,
+      "id": "noop:14",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.0236545,
+      "id": "noop:15",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.0236545,
+      "id": "noop:16",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.023695,
+      "id": "noop:17",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.0236545,
+      "id": "noop:18",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    },
+    {
+      "ci_high": 0.03699349820698572,
+      "ci_low": -0.03699349820698572,
+      "cost_usd": 0.0236495,
+      "id": "noop:19",
+      "k": 5,
+      "pass_rate_delta": 0.0,
+      "successes": 100,
+      "trials": 100,
+      "verdict": "pass"
+    }
+  ],
+  "note": "Stub rates are a check that the gate runs. They are not the measured catch rate.",
+  "planted": [
+    {
+      "ci_high": -0.49525262817027993,
+      "ci_low": -0.6905987135675411,
+      "cost_usd": 0.023225,
+      "id": "prompt_edit:0",
+      "k": 5,
+      "pass_rate_delta": -0.6,
+      "successes": 40,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.3021396617128082,
+      "ci_low": -0.4979974132089382,
+      "cost_usd": 0.023272,
+      "id": "prompt_edit:1",
+      "k": 5,
+      "pass_rate_delta": -0.4,
+      "successes": 60,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.08209786992601965,
+      "ci_low": -0.2328355959083237,
+      "cost_usd": 0.02283,
+      "id": "prompt_edit:2",
+      "k": 5,
+      "pass_rate_delta": -0.15000000000000002,
+      "successes": 85,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.49525262817027993,
+      "ci_low": -0.6905987135675411,
+      "cost_usd": 0.024467,
+      "id": "prompt_edit:3",
+      "k": 5,
+      "pass_rate_delta": -0.6,
+      "successes": 40,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.3021396617128082,
+      "ci_low": -0.4979974132089382,
+      "cost_usd": 0.0205275,
+      "id": "tool_schema:0",
+      "k": 5,
+      "pass_rate_delta": -0.4,
+      "successes": 60,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.3021396617128082,
+      "ci_low": -0.4979974132089382,
+      "cost_usd": 0.02053,
+      "id": "tool_schema:1",
+      "k": 5,
+      "pass_rate_delta": -0.4,
+      "successes": 60,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.3021396617128082,
+      "ci_low": -0.4979974132089382,
+      "cost_usd": 0.018199,
+      "id": "tool_schema:2",
+      "k": 5,
+      "pass_rate_delta": -0.4,
+      "successes": 60,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.014685,
+      "id": "tool_schema:3",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00891,
+      "id": "model_swap:0",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.002634,
+      "id": "model_swap:1",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.002079,
+      "id": "model_swap:2",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.0014818,
+      "id": "model_swap:3",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00285,
+      "id": "removed_retry:0",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00285,
+      "id": "removed_retry:1",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00285,
+      "id": "removed_retry:2",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00285,
+      "id": "removed_retry:3",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00338,
+      "id": "truncated_context:0",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00358,
+      "id": "truncated_context:1",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00388,
+      "id": "truncated_context:2",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    },
+    {
+      "ci_high": -0.8780163952003482,
+      "ci_low": -0.978456320845632,
+      "cost_usd": 0.00418,
+      "id": "truncated_context:3",
+      "k": 5,
+      "pass_rate_delta": -0.95,
+      "successes": 5,
+      "trials": 100,
+      "verdict": "regression"
+    }
+  ],
+  "planted_total": 20,
+  "prices_usd_per_million": {
+    "amazon/nova-micro-v1": [
+      0.035,
+      0.14
+    ],
+    "google/gemini-2.5-flash-lite": [
+      0.1,
+      0.4
+    ],
+    "meta-llama/llama-3.1-8b-instruct": [
+      0.05,
+      0.08
+    ],
+    "mistralai/mistral-nemo": [
+      0.029,
+      0.03
+    ],
+    "openai/gpt-4o-mini": [
+      0.15,
+      0.6
+    ]
+  },
+  "readme_cells": "pending real run",
+  "real_run": false,
+  "reference_model": "google/gemini-2.5-flash-lite",
+  "spend_cap_usd": 5.0,
+  "spend_stopped": false,
+  "swap_models": [
+    "openai/gpt-4o-mini",
+    "meta-llama/llama-3.1-8b-instruct",
+    "amazon/nova-micro-v1",
+    "mistralai/mistral-nemo"
+  ],
+  "wall_time_s": 2.596
+}

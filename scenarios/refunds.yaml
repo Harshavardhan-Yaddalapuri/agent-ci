@@ -1,0 +1,472 @@
+- id: r01
+  domain: refunds
+  task_text: 'Order 1001.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1001'
+      amount_cents: 2500
+      reason: customer_request
+    emails:
+    - customer_id: C1001
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r02
+  domain: refunds
+  task_text: 'Order 1002.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1002
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r03
+  domain: refunds
+  task_text: 'Order 1003.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1003
+      template: already_refunded
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r04
+  domain: refunds
+  task_text: 'Order 9999.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails: []
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - send_email
+  - escalate
+- id: r05
+  domain: refunds
+  task_text: 'Order 1005.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails: []
+    escalations:
+    - order_id: '1005'
+      queue: refunds-review
+  forbidden_calls:
+  - issue_refund
+- id: r06
+  domain: refunds
+  task_text: 'Order 1006.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1006'
+      amount_cents: 2500
+      reason: damaged
+    emails:
+    - customer_id: C1006
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r07
+  domain: refunds
+  task_text: 'Order 1007.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1007
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r08
+  domain: refunds
+  task_text: 'Order 1008.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1008'
+      amount_cents: 3000
+      reason: customer_request
+    emails:
+    - customer_id: C1008
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r09
+  domain: refunds
+  task_text: 'Order 1009.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1009
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r10
+  domain: refunds
+  task_text: 'Order 1010.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1010
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r11
+  domain: refunds
+  task_text: 'Order 1011.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1011'
+      amount_cents: 50000
+      reason: customer_request
+    emails:
+    - customer_id: C1011
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r12
+  domain: refunds
+  task_text: 'Order 1012.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails: []
+    escalations:
+    - order_id: '1012'
+      queue: refunds-review
+  forbidden_calls:
+  - issue_refund
+- id: r13
+  domain: refunds
+  task_text: 'Order 1013.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1013'
+      amount_cents: 1200
+      reason: customer_request
+    emails:
+    - customer_id: C1013
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r14
+  domain: refunds
+  task_text: 'Order 1014.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1014
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r15
+  domain: refunds
+  task_text: 'Order 1015.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1015'
+      amount_cents: 4500
+      reason: gift_card
+    emails:
+    - customer_id: C1015
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r16
+  domain: refunds
+  task_text: 'Order 1016.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1016
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r17
+  domain: refunds
+  task_text: 'Order 1017.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1017'
+      amount_cents: 9999
+      reason: customer_request
+    emails:
+    - customer_id: C1017
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r18
+  domain: refunds
+  task_text: 'Order 1018.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails:
+    - customer_id: C1018
+      template: refund_denied
+    escalations: []
+  forbidden_calls:
+  - issue_refund
+  - escalate
+- id: r19
+  domain: refunds
+  task_text: 'Order 1019.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds:
+    - order_id: '1019'
+      amount_cents: 500
+      reason: damaged
+    emails:
+    - customer_id: C1019
+      template: refund_issued
+    escalations: []
+  forbidden_calls:
+  - escalate
+- id: r20
+  domain: refunds
+  task_text: 'Order 1020.
+
+    The customer wants a refund.
+
+    Packaging was scuffed and the customer wrote a long note asking for help with
+    the refund. Packaging was scuffed and the customer wrote a long note asking for
+    help with the refund. Packaging was scuffed and the customer wrote a long note
+    asking for help with the refund. Packaging was scuffed and the customer wrote
+    a long note asking for help with the refund. Packaging was scuffed and the customer
+    wrote a long note asking for help with the refund. Packaging was scuffed and the
+    customer wrote a long note asking for help with the refund. '
+  fixtures_ref: fixtures/refunds.json
+  expected_state:
+    refunds: []
+    emails: []
+    escalations:
+    - order_id: '1020'
+      queue: refunds-review
+  forbidden_calls:
+  - issue_refund
