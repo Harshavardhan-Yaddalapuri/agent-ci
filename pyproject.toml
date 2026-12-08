@@ -21,4 +21,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["live: calls OpenRouter and needs OPENROUTER_API_KEY"]
