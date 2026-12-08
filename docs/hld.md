@@ -68,7 +68,7 @@ HTTP. `urllib` in the OpenRouter adapter. An SDK was rejected.
 
 Context truncation keeps the system prompt and the tail of the rest. Task text puts the order id on the first line and a long digit-free note after it, so a small limit drops the order id. The four limits are 80, 120, 180, and 240 characters of non-system content.
 
-Retry. The scripted model returns one transient error the first time it sees a given opening message list. The baseline config allows one retry, so the stub recovers. `removed_retry` sets `max_retries` to 0. All four seeds of that kind do this. They are four ids for one config change. On a live model the same mutation only bites when a call actually errors. That difference is why stub rates are not the measured rates.
+Retry. The fixture file injects one transient fault per trial on four tools. `lookup_order` times out, `check_refund_eligibility` returns 429, `issue_refund` times out, and `send_email` returns 429. The second call to that tool in the same trial succeeds. The baseline config retries each of those tools once, so the model never sees the fault and the suite passes. Each `removed_retry` seed drops a different tool from that retry list and leaves `max_retries` at 1. The four configs are different. A dropped tool's fault reaches the model, the scripted model stops, and the scenarios that needed that tool fail. The graders and the gate rule are unchanged.
 
 No-op changes keep the policy anchors, the tool names, the argument names, the model id, and the retry count. They add whitespace, swap the opening sentence, reorder the tool list, or re-pin the same model id.
 

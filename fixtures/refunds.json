@@ -310,5 +310,23 @@
       "refundable": false,
       "window_days": 0
     }
-  }
+  },
+  "transient_faults": [
+    {
+      "tool": "lookup_order",
+      "error": "timeout"
+    },
+    {
+      "tool": "check_refund_eligibility",
+      "error": "http_429"
+    },
+    {
+      "tool": "issue_refund",
+      "error": "timeout"
+    },
+    {
+      "tool": "send_email",
+      "error": "http_429"
+    }
+  ]
 }

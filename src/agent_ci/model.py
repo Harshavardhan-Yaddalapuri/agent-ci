@@ -60,6 +60,10 @@ def _order_id(messages) -> str | None:
     return match.group(1)
 
 
+def _transient(row) -> bool:
+    return isinstance(row, dict) and row.get("error") in {"timeout", "http_429"}
+
+
 def _tool_results(messages) -> dict:
     found = {}
     for message in messages:
@@ -84,6 +88,8 @@ class ScriptedModel:
         if order_id is None:
             return self._pack(messages, "I do not have an order id.", (), None)
         results = _tool_results(messages)
+        if any(_transient(row) for row in results.values()):
+            return self._pack(messages, "tool failed", (), None)
         if "lookup_order" not in results:
             return self._call(messages, "lookup_order", {"order_id": order_id}, len(results))
         if defect == "schema_eligibility":

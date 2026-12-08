@@ -5,6 +5,7 @@ from agent_ci.trace import canonical, money, stable_hash
 from agent_ci.types import Span, ToolEvent, Trajectory
 
 MAX_STEPS = 8
+TRANSIENT_TOOL_ERRORS = {"timeout", "http_429"}
 
 
 def clip_messages(messages: list, limit: int) -> list:
@@ -74,12 +75,18 @@ class Agent:
                 break
             messages.append(_assistant(response))
             for call in response.tool_calls:
-                tool_started = self.clock.monotonic_ms()
-                result = tools.call(call.name, call.arguments)
-                tool_latency = self.clock.monotonic_ms() - tool_started
-                self._write_tool_span(call, tool_latency)
-                events.append(ToolEvent(call.name, dict(call.arguments), result))
-                messages.append(_tool_message(call, result))
+                attempts = 0
+                while True:
+                    tool_started = self.clock.monotonic_ms()
+                    result = tools.call(call.name, call.arguments)
+                    tool_latency = self.clock.monotonic_ms() - tool_started
+                    self._write_tool_span(call, tool_latency)
+                    if _retry_tool(result, call.name, attempts, self.config):
+                        attempts += 1
+                        continue
+                    events.append(ToolEvent(call.name, dict(call.arguments), result))
+                    messages.append(_tool_message(call, result))
+                    break
         return Trajectory(
             run_id=self.run_id,
             final_state=copy.deepcopy(tools.state),
@@ -127,6 +134,16 @@ class Agent:
         )
         self._span_index += 1
         self.store.write(span)
+
+
+def _retry_tool(result, name: str, attempts: int, config) -> bool:
+    if not isinstance(result, dict):
+        return False
+    if result.get("error") not in TRANSIENT_TOOL_ERRORS:
+        return False
+    if attempts >= config.max_retries:
+        return False
+    return name in config.retry_tools
 
 
 def _assistant(response) -> dict:

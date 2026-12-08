@@ -27,7 +27,7 @@ File `scenarios/refunds.yaml`. A list of 20 objects.
 
 `expected_state.refunds` objects have `order_id`, `amount_cents`, and `reason`. `emails` objects have `customer_id` and `template`. `escalations` objects have `order_id` and `queue`. An empty list means zero matching calls and zero matching records.
 
-The fixture file holds `orders`, `customers`, and `policies`. The registry adds empty `refunds`, `emails`, `notes`, and `escalations` for each trial. Notes are not graded.
+The fixture file holds `orders`, `customers`, `policies`, and `transient_faults`. Each fault is a `tool` name and an `error` of `timeout` or `http_429`. The registry applies each fault once per trial, then removes it from the state dict before tools run. The registry adds empty `refunds`, `emails`, `notes`, and `escalations` for each trial. Notes are not graded.
 
 ## JSONL records
 

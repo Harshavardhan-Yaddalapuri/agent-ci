@@ -68,6 +68,7 @@ class AgentConfig:
     tool_schemas: tuple
     max_retries: int
     context_limit: int
+    retry_tools: tuple = ()
 
 
 @dataclass(frozen=True)

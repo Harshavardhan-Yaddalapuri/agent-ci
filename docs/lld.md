@@ -45,7 +45,7 @@ sequenceDiagram
   R->>S: write_score and write_run
 ```
 
-The loop stops at 8 model calls. A model error is retried only when `attempt < max_retries`. The same messages are sent again. A tool result is data. It is not a retry. The registry is new for every trial, so a second trial does not see the first trial's refunds.
+The loop stops at 8 model calls. A model error is retried only when `attempt < max_retries`. The same messages are sent again. A tool result with `error` of `timeout` or `http_429` is retried the same way when the tool name is in `retry_tools`. The failed attempt is a span. It is not a graded tool call. Any other tool result is appended once. The registry is new for every trial, so a second trial sees the fixture faults again.
 
 ## K-trial gate
 
@@ -109,7 +109,7 @@ The run report is markdown. It states both pass counts, both Wilson intervals, t
 
 There is no persisted state machine. A trial function either writes `status` `scored` or raises. The agent does not write a `running` row. Re-running a command truncates by replacing the file. It does not resume a half-written trial. Stub inputs and a reset `ManualClock` make the replacement byte-identical.
 
-The scripted model returns `error="transient"` the first time it sees an opening message list on that instance. The baseline config allows one retry, so the second call continues. `removed_retry` sets `max_retries` to 0 for every seed. On a live model the same mutation only changes runs whose calls error.
+The scripted model returns `error="transient"` the first time it sees an opening message list on that instance. The baseline config allows one retry, so the second call continues. Separately, `fixtures/refunds.json` lists `transient_faults`. The registry returns that error on the first call to the named tool and then behaves normally. `removed_retry` seed 0 drops `lookup_order`, seed 1 drops `check_refund_eligibility`, seed 2 drops `issue_refund`, and seed 3 drops `send_email`. `max_retries` stays 1. If the model is shown a `timeout` or `http_429` tool result, the scripted model stops. Baseline retries those four tools, so it still passes every scenario.
 
 ## How it is tested
 

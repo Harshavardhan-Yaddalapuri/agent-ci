@@ -597,7 +597,7 @@
     {
       "ci_high": -0.8780163952003482,
       "ci_low": -0.978456320845632,
-      "cost_usd": 0.00285,
+      "cost_usd": 0.00938,
       "id": "removed_retry:0",
       "k": 5,
       "pass_rate_delta": -0.95,
@@ -608,7 +608,7 @@
     {
       "ci_high": -0.8780163952003482,
       "ci_low": -0.978456320845632,
-      "cost_usd": 0.00285,
+      "cost_usd": 0.014705,
       "id": "removed_retry:1",
       "k": 5,
       "pass_rate_delta": -0.95,
@@ -617,24 +617,24 @@
       "verdict": "regression"
     },
     {
-      "ci_high": -0.8780163952003482,
-      "ci_low": -0.978456320845632,
-      "cost_usd": 0.00285,
+      "ci_high": -0.3021396617128082,
+      "ci_low": -0.4979974132089382,
+      "cost_usd": 0.020565,
       "id": "removed_retry:2",
       "k": 5,
-      "pass_rate_delta": -0.95,
-      "successes": 5,
+      "pass_rate_delta": -0.4,
+      "successes": 60,
       "trials": 100,
       "verdict": "regression"
     },
     {
-      "ci_high": -0.8780163952003482,
-      "ci_low": -0.978456320845632,
-      "cost_usd": 0.00285,
+      "ci_high": -0.7037755770629562,
+      "ci_low": -0.8666330666689676,
+      "cost_usd": 0.023371,
       "id": "removed_retry:3",
       "k": 5,
-      "pass_rate_delta": -0.95,
-      "successes": 5,
+      "pass_rate_delta": -0.8,
+      "successes": 20,
       "trials": 100,
       "verdict": "regression"
     },
@@ -717,5 +717,5 @@
     "amazon/nova-micro-v1",
     "mistralai/mistral-nemo"
   ],
-  "wall_time_s": 2.596
+  "wall_time_s": 2.864
 }

@@ -29,6 +29,7 @@ def _clone(config: AgentConfig, **changes) -> AgentConfig:
         "tool_schemas": copy.deepcopy(config.tool_schemas),
         "max_retries": config.max_retries,
         "context_limit": config.context_limit,
+        "retry_tools": config.retry_tools,
     }
     payload.update(changes)
     return AgentConfig(**payload)
@@ -42,12 +43,18 @@ def apply_kind(kind: str, config: AgentConfig, seed: int) -> AgentConfig:
     if kind == "model_swap":
         return _clone(config, model=SWAP_MODELS[seed % 4])
     if kind == "removed_retry":
-        return _clone(config, max_retries=0)
+        return _removed_retry(config, seed)
     if kind == "truncated_context":
         return _clone(config, context_limit=CONTEXT_LIMITS[seed % 4])
     if kind == "noop":
         return _noop(config, seed)
     raise ValueError(kind)
+
+
+def _removed_retry(config: AgentConfig, seed: int) -> AgentConfig:
+    drop = config.retry_tools[seed % len(config.retry_tools)]
+    kept = tuple(name for name in config.retry_tools if name != drop)
+    return _clone(config, retry_tools=kept)
 
 
 def _prompt_edit(config: AgentConfig, seed: int) -> AgentConfig:

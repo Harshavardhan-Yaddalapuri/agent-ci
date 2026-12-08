@@ -41,12 +41,24 @@ def test_model_swap_seeds_pick_the_four_alternates():
     assert REFERENCE_MODEL not in swapped
 
 
-def test_removed_retry_clears_retries_for_every_seed():
+def test_removed_retry_variants_drop_different_tools():
     base = baseline_config()
     assert base.max_retries == 1
-    for seed in range(4):
+    expected = (
+        "lookup_order",
+        "check_refund_eligibility",
+        "issue_refund",
+        "send_email",
+    )
+    assert base.retry_tools == expected
+    seen = []
+    for seed, tool in enumerate(expected):
         mutated = Mutation("r", "removed_retry", {}).apply(base, seed)
-        assert mutated.max_retries == 0
+        assert mutated.max_retries == base.max_retries
+        assert tool not in mutated.retry_tools
+        assert set(mutated.retry_tools) == set(expected) - {tool}
+        seen.append(mutated.retry_tools)
+    assert len(set(seen)) == 4
 
 
 def test_truncated_context_uses_four_limits_below_the_task_note():
@@ -78,6 +90,7 @@ def test_noop_catalog_has_twenty_and_keeps_anchors():
         assert "Escalate when total_cents exceeds" in text
         assert mutated.model == REFERENCE_MODEL
         assert mutated.max_retries == base.max_retries
+        assert mutated.retry_tools == base.retry_tools
         assert mutated.context_limit == base.context_limit
         names = _names(mutated.tool_schemas)
         assert names == _names(base.tool_schemas) or set(names) == set(_names(base.tool_schemas))

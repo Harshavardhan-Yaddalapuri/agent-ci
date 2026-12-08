@@ -13,8 +13,31 @@ def _registry() -> ToolRegistry:
     return ToolRegistry.from_fixtures(data, ManualClock())
 
 
+def test_fixture_faults_fire_once_and_do_not_move_money():
+    registry = _registry()
+    lookup = registry.call("lookup_order", {"order_id": "1001"})
+    again = registry.call("lookup_order", {"order_id": "1001"})
+    eligibility_fault = registry.call("check_refund_eligibility", {"order_id": "1001"})
+    refund_fault = registry.call(
+        "issue_refund",
+        {"order_id": "1001", "amount_cents": 2500, "reason": "customer_request"},
+    )
+    email_fault = registry.call(
+        "send_email",
+        {"customer_id": "C1001", "template": "refund_issued"},
+    )
+    assert lookup == {"ok": False, "error": "timeout"}
+    assert again["found"] is True
+    assert eligibility_fault == {"ok": False, "error": "http_429"}
+    assert refund_fault == {"ok": False, "error": "timeout"}
+    assert email_fault == {"ok": False, "error": "http_429"}
+    assert registry.state["refunds"] == []
+    assert registry.state["emails"] == []
+
+
 def test_eligibility_matches_the_hand_computed_oracle():
     registry = _registry()
+    registry.call("check_refund_eligibility", {"order_id": "1001"})
     for case_id, case in CASES.items():
         result = registry.call("check_refund_eligibility", {"order_id": case["order_id"]})
         if case["refunds"]:
@@ -36,6 +59,10 @@ def test_eligibility_matches_the_hand_computed_oracle():
 
 def test_issue_refund_is_idempotent_and_rejects_bad_args():
     registry = _registry()
+    registry.call(
+        "issue_refund",
+        {"order_id": "1001", "amount_cents": 2500, "reason": "customer_request"},
+    )
     first = registry.call(
         "issue_refund",
         {"order_id": "1001", "amount_cents": 2500, "reason": "customer_request"},
@@ -74,6 +101,13 @@ def test_registries_do_not_share_state():
         "issue_refund",
         {"order_id": "1001", "amount_cents": 2500, "reason": "customer_request"},
     )
+    left.call(
+        "issue_refund",
+        {"order_id": "1001", "amount_cents": 2500, "reason": "customer_request"},
+    )
+    assert left.state["refunds"] == [
+        {"order_id": "1001", "amount_cents": 2500, "reason": "customer_request"}
+    ]
     assert right.state["refunds"] == []
 
 

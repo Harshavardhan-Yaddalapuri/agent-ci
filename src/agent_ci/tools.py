@@ -54,15 +54,19 @@ class ToolRegistry:
     def __init__(self, state: dict, clock):
         self.state = state
         self.clock = clock
+        self._faults: dict[str, str] = {}
 
     @classmethod
     def from_fixtures(cls, fixtures: dict, clock) -> "ToolRegistry":
         state = copy.deepcopy(fixtures)
+        faults = state.pop("transient_faults", [])
         state.setdefault("refunds", [])
         state.setdefault("emails", [])
         state.setdefault("notes", [])
         state.setdefault("escalations", [])
-        return cls(state, clock)
+        registry = cls(state, clock)
+        registry._faults = {item["tool"]: item["error"] for item in faults}
+        return registry
 
     @property
     def names(self) -> tuple[str, ...]:
@@ -70,6 +74,9 @@ class ToolRegistry:
 
     def call(self, name: str, args: dict) -> dict:
         self.clock.advance(1)
+        error = self._faults.pop(name, None)
+        if error is not None:
+            return {"ok": False, "error": error}
         handler = _HANDLERS.get(name)
         if handler is None:
             return {"ok": False, "error": "unknown_tool"}

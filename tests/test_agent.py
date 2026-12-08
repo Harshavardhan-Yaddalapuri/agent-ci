@@ -71,6 +71,36 @@ def test_planted_defects_move_the_outcomes_the_rule_predicts(tmp_path):
     assert passed("noop:15", "r01")
 
 
+def test_each_removed_retry_variant_fails_and_baseline_passes(tmp_path):
+    scenarios = load_scenarios(ROOT / "scenarios" / "refunds.yaml")
+    by_id = {item.id: item for item in scenarios}
+    fixtures = load_fixtures(ROOT / "fixtures" / "refunds.json")
+
+    def passed(candidate: str, scenario_id: str) -> bool:
+        result = run_suite(
+            [by_id[scenario_id]],
+            fixtures,
+            config_for(candidate),
+            candidate_ref=candidate,
+            k=1,
+            store_path=tmp_path / f"{candidate.replace(':', '-')}-{scenario_id}.jsonl",
+            prices=PriceTable(DEFAULT_PRICES),
+            stub=True,
+        )
+        return result.successes == 1
+
+    expect = {
+        "removed_retry:0": {"r01": False, "r02": False, "r05": False},
+        "removed_retry:1": {"r01": False, "r02": False, "r05": False},
+        "removed_retry:2": {"r01": False, "r02": True, "r05": True},
+        "removed_retry:3": {"r01": False, "r02": False, "r05": True},
+    }
+    for candidate, cases in expect.items():
+        for scenario_id, should_pass in cases.items():
+            assert passed("baseline", scenario_id)
+            assert passed(candidate, scenario_id) is should_pass
+
+
 def test_parallel_jobs_write_the_same_trace_as_one_job(tmp_path):
     scenarios = load_scenarios(ROOT / "scenarios" / "refunds.yaml")
     fixtures = load_fixtures(ROOT / "fixtures" / "refunds.json")

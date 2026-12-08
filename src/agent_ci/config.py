@@ -107,6 +107,12 @@ def baseline_config() -> AgentConfig:
         tool_schemas=tool_schemas(),
         max_retries=1,
         context_limit=100_000,
+        retry_tools=(
+            "lookup_order",
+            "check_refund_eligibility",
+            "issue_refund",
+            "send_email",
+        ),
     )
 
 
